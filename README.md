@@ -16,8 +16,30 @@ STEP-4: Else subtract the key from the plain text.
 STEP-5: Display the cipher text obtained above.
 
 ## PROGRAM:
-
+```
+#include <stdio.h>
+#include <string.h>
+int main()
+{
+char text[100];
+int key, i;
+printf("Enter plain text: ");
+fgets(text, sizeof(text), stdin);
+printf("Enter key: ");
+scanf("%d", &key);
+for (i = 0; text[i] != '\0'; i++)
+{
+if (text[i] >= 'A' && text[i] <= 'Z')
+text[i] = (text[i]- 'A' + key + 26) % 26 + 'A';
+else if (text[i] >= 'a' && text[i] <= 'z')
+text[i] = (text[i]- 'a' + key + 26) % 26 + 'a';
+}
+printf("Cipher text: %s", text);
+return 0;
+}
+```
 ## OUTPUT:
+<img width="577" height="580" alt="image" src="https://github.com/user-attachments/assets/0084a034-b09e-46fb-8a75-96d3fd99bc46" />
 
 ## RESULT :
  Thus the implementation of ceasar cipher had been executed successfully.
